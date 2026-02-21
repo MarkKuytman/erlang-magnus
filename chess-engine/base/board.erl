@@ -2,13 +2,13 @@
 -export([new/0]).
 
 new() -> 
-    [
-        ['BR','BN','BB','BK','BQ','BB','BN','BR'],
-        ['BP','BP','BP','BP','BP','BP','BP','BP'],
-        [],
-        [],
-        [],
-        [],
-        ['WP','WP','WP','WP','WP','WP','WP','WP'],
-        ['WR','WN','WB','WQ','WK','WB','WN','WR']
-    ].
+    {
+        {br,bn,bb,bk,bq,bb,bn,br},
+        {bp,bp,bp,bp,bp,bp,bp,bp},
+        {e,e,e,e,e,e,e,e},
+        {e,e,e,e,e,e,e,e},
+        {e,e,e,e,e,e,e,e},
+        {e,e,e,e,e,e,e,e},
+        {wp,wp,wp,wp,wp,wp,wp,wp},
+        {wr,wn,wb,wq,wk,wb,wn,wr}
+    }.
