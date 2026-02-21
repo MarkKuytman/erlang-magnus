@@ -1,8 +1,9 @@
-% Dit is een implementatie van 'tail-recursion'
--module(tail_recursions).
+-module(recursive).
 -export([sum/1]).
 -export([factorial/1]).
+-export([fib/1]).
 
+% Dit is een implementatie van 'tail-recursion'
 % De 'overload' van de sum functie die een lijst als parameter neemt en een initiële accumulator waarde van 0 gebruikt.
 sum(List) -> 
     sum(List, 0).
@@ -25,5 +26,8 @@ factorial(0, Acc) ->
 factorial(N, Acc) when N > 0 ->
     factorial(N - 1, Acc * N).
 
+fib(N) -> 
+    fib(N, 0, 1).
 
-fib() -> 
+fib(0, Prev, _) -> Prev;
+fib(N, Prev, Curr) -> fib(N-1, Curr, Prev + Curr).
