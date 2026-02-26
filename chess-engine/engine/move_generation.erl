@@ -1,4 +1,4 @@
--module(moves).
+-module(move_generation).
 -export([get_moves/2]).
 
 get_moves(Board, FromIndex) ->
@@ -6,22 +6,23 @@ get_moves(Board, FromIndex) ->
         e ->
             [];
         Piece ->
-            {Type, Color} = utils:get_piece_info(Piece),
-            piece_moves(Type, Board, Color, FromIndex)
+            {Type, Color} = piece_utils:get_piece_info(Piece),
+            generate_moves(Type, Board, Color, FromIndex)
     end.
 
-piece_moves(pawn, Board, Color, FromIndex) ->
+generate_moves(pawn, Board, Color, FromIndex) ->
     pawn_moves(Board, Color, FromIndex);
-piece_moves(rook, Board, Color, FromIndex) ->
+generate_moves(rook, Board, Color, FromIndex) ->
     rook_moves(Board, Color, FromIndex);
-piece_moves(bishop, Board, Color, FromIndex) ->
+generate_moves(bishop, Board, Color, FromIndex) ->
     bishop_moves(Board, Color, FromIndex).
 
 pawn_moves(Board, Color, FromIndex) ->
     #{dirs := Dirs} = pieces:pawn(Color),
     OneStepIndex = FromIndex + Dirs,
     TwoStepIndex = FromIndex + Dirs * 2,
-    Captures = [OneStepIndex - 1, OneStepIndex + 1],
+    Captures = [OneStepIndex - 1, OneStepIndex + 1],    %% TODO: Add 'En Passant' 
+
 
     OneStepMoves = case element(OneStepIndex, Board) of
             e -> [OneStepIndex];
@@ -42,7 +43,7 @@ pawn_moves(Board, Color, FromIndex) ->
             _ -> OneStepMoves
         end,
 
-    CaptureMoves = [Index || Index <- Captures, utils:is_enemy(Board, Index, Color)],
+    CaptureMoves = [Index || Index <- Captures, piece_utils:is_enemy(Board, Index, Color)],
 
     TwoStepMoves ++ CaptureMoves.
 
@@ -64,8 +65,8 @@ ray_moves(_, _, _, _, Range, Step, Acc)
 
 ray_moves(Board, Color, FromIndex, Dir, Range, Step, Acc) ->
     Index = FromIndex + Dir * Step,
-    case utils:is_valid_index(Index) 
-      andalso utils:is_dir_ok(Dir, FromIndex, Index) of
+    case board_utils:is_valid_index(Index) 
+      andalso move_utils:is_dir_ok(Dir, FromIndex, Index) of
         false ->
             lists:reverse(Acc);
         true ->
@@ -73,7 +74,7 @@ ray_moves(Board, Color, FromIndex, Dir, Range, Step, Acc) ->
                 e ->
                     ray_moves(Board, Color, FromIndex, Dir, Range, Step + 1, [Index | Acc]);
                 _Piece ->
-                    case utils:is_enemy(Board, Index, Color) of
+                    case piece_utils:is_enemy(Board, Index, Color) of
                         true  -> lists:reverse([Index | Acc]);
                         false -> lists:reverse(Acc)
                     end
@@ -88,3 +89,12 @@ bishop_moves(Board, Color, FromIndex) ->
         end,
         Dirs
     ).
+
+% knight_moves(Board, Color, FromIndex) ->
+%     #{dirs := Dirs} = pieces:knight(Color),
+%     lists:flatmap(
+%         fun(Dir) ->
+
+%         end,
+%         Dirs
+%     ).
