@@ -16,9 +16,9 @@ ensure_ebin() ->
         Error -> Error
     end.
 
-compile_folder(Folder) ->
-    io:format("Compiling folder: ~p \n", [Folder]),
-    Files = filelib:wildcard(Folder ++ "/*.erl"),
+compile_folder(Path) ->
+    io:format("Compiling folder: ~p \n", [Path]),
+    Files = filelib:wildcard(Path ++ "/*.erl"),
     lists:map(fun(File) ->
         io:format("Compiling file: ~p. \n", [File]),
         compile:file(File, [{outdir, "ebin"}])
