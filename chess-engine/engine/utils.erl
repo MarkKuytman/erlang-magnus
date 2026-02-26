@@ -1,6 +1,5 @@
 -module(utils).
--export([is_enemy/3]).
--export([piece_color/1]).
+-export([is_enemy/3, piece_info/1]).
 
 is_enemy(Board, Index, Color) ->
     case element(Index, Board) of

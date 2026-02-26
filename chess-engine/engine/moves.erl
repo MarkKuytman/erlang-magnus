@@ -42,7 +42,7 @@ pawn_moves(Board, Color, FromIndex) ->
 
     TwoStepMoves ++ CaptureMoves.
 
-rook_moves(Board, Color, FromIndex) ->
-    #{name := PieceName, dirs := Dirs} = pieces:pawn(Color),
+% rook_moves(Board, Color, FromIndex) ->
+%     #{name := PieceName, dirs := Dirs} = pieces:pawn(Color),
 
 

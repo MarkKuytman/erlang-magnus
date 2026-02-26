@@ -1,10 +1,5 @@
 -module(pieces).
--export([pawn/1]).
--export([rook/1]).
--export([knight/1]).
--export([bishop/1]).
--export([king/1]).
--export([queen/1]).
+-export([pawn/1, rook/1, knight/1, bishop/1, king/1, queen/1]).
 
 pawn(white) ->
     #{ 
