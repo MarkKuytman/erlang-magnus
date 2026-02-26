@@ -38,16 +38,21 @@ is_same_file(From, To) ->
     (From - 1) rem 8 =:= (To - 1) rem 8.
 
 is_dir_ok(Dir, From, To) ->
+    FileFrom = (From - 1) rem 8,
+    FileTo   = (To - 1) rem 8,
+    RankFrom = (From - 1) div 8,
+    RankTo   = (To - 1) div 8,
+
     case Dir of
-        1  -> is_same_rank(From, To);      
-        -1 -> is_same_rank(From, To);      
-        8  -> is_same_file(From, To);      
-        -8 -> is_same_file(From, To);      
-        7  -> abs_file_delta(From, To) =:= 1;
-        9  -> abs_file_delta(From, To) =:= 1;
-        -7 -> abs_file_delta(From, To) =:= 1;
-        -9 -> abs_file_delta(From, To) =:= 1;
-        _  -> true
+        1  -> FileTo > FileFrom, RankTo =:= RankFrom;       % Right
+       -1  -> FileTo < FileFrom, RankTo =:= RankFrom;       % Left
+        8  -> FileTo =:= FileFrom, RankTo > RankFrom;       % Down
+       -8  -> FileTo =:= FileFrom, RankTo < RankFrom;       % Up
+        7  -> FileTo < FileFrom, RankTo > RankFrom;         % Down & Lef
+        9  -> FileTo > FileFrom, RankTo > RankFrom;         % Down & Right
+       -7  -> FileTo > FileFrom, RankTo < RankFrom;         % Up & Right
+       -9  -> FileTo < FileFrom, RankTo < RankFrom;         % Up & Left
+        _  -> false                                         % Default on wildcard
     end.
 
 abs_file_delta(A, B) ->

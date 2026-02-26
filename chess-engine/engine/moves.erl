@@ -13,7 +13,9 @@ get_moves(Board, FromIndex) ->
 piece_moves(pawn, Board, Color, FromIndex) ->
     pawn_moves(Board, Color, FromIndex);
 piece_moves(rook, Board, Color, FromIndex) ->
-    rook_moves(Board, Color, FromIndex).
+    rook_moves(Board, Color, FromIndex);
+piece_moves(bishop, Board, Color, FromIndex) ->
+    bishop_moves(Board, Color, FromIndex).
 
 pawn_moves(Board, Color, FromIndex) ->
     #{dirs := Dirs} = pieces:pawn(Color),
@@ -77,3 +79,12 @@ ray_moves(Board, Color, FromIndex, Dir, Range, Step, Acc) ->
                     end
             end
     end.
+
+bishop_moves(Board, Color, FromIndex) ->
+    #{dirs := Dirs, range := Range} = pieces:bishop(Color),
+    lists:flatmap(
+        fun(Dir) ->
+            ray_moves(Board, Color, FromIndex, Dir, Range)
+        end,
+        Dirs
+    ).
