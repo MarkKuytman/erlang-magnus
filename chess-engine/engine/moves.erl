@@ -1,20 +1,22 @@
 -module(moves).
--export([pawn_moves/3]).
+-export([get_moves/2]).
 
 get_moves(Board, FromIndex) ->
     case element(FromIndex, Board) of
         e ->
             [];
         Piece ->
-            {Type, Color} = utils:piece_info(Piece),
+            {Type, Color} = utils:get_piece_info(Piece),
             piece_moves(Type, Board, Color, FromIndex)
     end.
 
 piece_moves(pawn, Board, Color, FromIndex) ->
-    pawn_moves(Board, Color, FromIndex).
+    pawn_moves(Board, Color, FromIndex);
+piece_moves(rook, Board, Color, FromIndex) ->
+    rook_moves(Board, Color, FromIndex).
 
 pawn_moves(Board, Color, FromIndex) ->
-    #{name := PieceName, dirs := Dirs} = pieces:pawn(Color),
+    #{dirs := Dirs} = pieces:pawn(Color),
     OneStepIndex = FromIndex + Dirs,
     TwoStepIndex = FromIndex + Dirs * 2,
     Captures = [OneStepIndex - 1, OneStepIndex + 1],
@@ -42,7 +44,36 @@ pawn_moves(Board, Color, FromIndex) ->
 
     TwoStepMoves ++ CaptureMoves.
 
-% rook_moves(Board, Color, FromIndex) ->
-%     #{name := PieceName, dirs := Dirs} = pieces:pawn(Color),
+rook_moves(Board, Color, FromIndex) ->
+    #{dirs := Dirs, range := Range} = pieces:rook(Color),
+    lists:flatmap(
+        fun(Dir) ->
+            ray_moves(Board, Color, FromIndex, Dir, Range)
+        end,
+        Dirs
+    ).
 
+ray_moves(Board, Color, FromIndex, Dir, Range) ->
+    ray_moves(Board, Color, FromIndex, Dir, Range, 1, []).
 
+ray_moves(_, _, _, _, Range, Step, Acc)
+  when Step > Range ->
+    lists:reverse(Acc);
+
+ray_moves(Board, Color, FromIndex, Dir, Range, Step, Acc) ->
+    Index = FromIndex + Dir * Step,
+    case utils:is_valid_index(Index) 
+      andalso utils:is_dir_ok(Dir, FromIndex, Index) of
+        false ->
+            lists:reverse(Acc);
+        true ->
+            case element(Index, Board) of
+                e ->
+                    ray_moves(Board, Color, FromIndex, Dir, Range, Step + 1, [Index | Acc]);
+                _Piece ->
+                    case utils:is_enemy(Board, Index, Color) of
+                        true  -> lists:reverse([Index | Acc]);
+                        false -> lists:reverse(Acc)
+                    end
+            end
+    end.

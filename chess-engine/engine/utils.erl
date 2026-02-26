@@ -1,16 +1,7 @@
 -module(utils).
--export([is_enemy/3, piece_info/1]).
+-export([is_enemy/3, is_valid_index/1, is_dir_ok/3, get_piece_info/1]).
 
-is_enemy(Board, Index, Color) ->
-    case element(Index, Board) of
-        e -> false;
-        Piece -> 
-            {_Type, PieceColor} = utils:piece_info(Piece) =/= Color
-    end.
-
-piece_info(e) ->
-    empty;
-piece_info(Piece) ->
+get_piece_info(Piece) ->
     Color =
         case Piece of
             wp -> white; wn -> white; wb -> white;
@@ -28,3 +19,36 @@ piece_info(Piece) ->
             wk -> king;   bk -> king
         end,
     {Type, Color}.
+
+is_enemy(Board, Index, Color) ->
+    case element(Index, Board) of
+        e -> false;
+        PieceName -> 
+            {_Type, PieceColor} = get_piece_info(PieceName),
+            PieceColor =/= Color
+    end.
+
+is_valid_index(Index) ->
+    Index >= 1 andalso Index =< 64.
+
+is_same_rank(From, To) ->
+    (From - 1) div 8 =:= (To - 1) div 8.
+
+is_same_file(From, To) ->
+    (From - 1) rem 8 =:= (To - 1) rem 8.
+
+is_dir_ok(Dir, From, To) ->
+    case Dir of
+        1  -> is_same_rank(From, To);      
+        -1 -> is_same_rank(From, To);      
+        8  -> is_same_file(From, To);      
+        -8 -> is_same_file(From, To);      
+        7  -> abs_file_delta(From, To) =:= 1;
+        9  -> abs_file_delta(From, To) =:= 1;
+        -7 -> abs_file_delta(From, To) =:= 1;
+        -9 -> abs_file_delta(From, To) =:= 1;
+        _  -> true
+    end.
+
+abs_file_delta(A, B) ->
+    abs(((A - 1) rem 8) - ((B - 1) rem 8)).
