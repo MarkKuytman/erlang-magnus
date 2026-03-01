@@ -1,13 +1,20 @@
 -module(build).
 -export([all/0, compile_folder/1, clean/0]).
 
-all() ->
+
+build_setup() ->
     ok = ensure_ebin(),
     {_, RootDir} = file:get_cwd(),
-    EngineResults = compile_folder(RootDir ++ "/engine"),
+    compile_folder(RootDir),
+    RootDir.
 
-    {engine, EngineResults}.
-    
+all() ->
+    ok = ensure_ebin(),
+    RootDir = build_setup(),
+    EngineResults = compile_folder(RootDir ++ "/engine"),
+    UtilsResults = compile_folder(RootDir ++ "/utils"),
+
+    {engine, EngineResults, utils, UtilsResults}.
 
 ensure_ebin() ->
     case file:make_dir("ebin") of
@@ -25,4 +32,5 @@ compile_folder(Path) ->
     end, Files).
 
 clean() ->
-    file:del_dir_r("ebin").
+    file:del_dir_r("ebin"),
+    build_setup().
