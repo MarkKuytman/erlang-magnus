@@ -39,7 +39,7 @@ ray_moves(Board, Color, FromIndex, Dir, Range, Step, Acc) ->
         true ->
             case element(Index, Board) of
                 e ->
-                    ray_moves(Board, Color, FromIndex, Dir, Range, Step + 1, [Index | Acc]);
+                    ray_moves(Board, Color, FromIndex, Dir, Range, Step + 1, [Index | Acc]);        % Als het veld leeg is, ga verder in dezelfde richting en voeg de index toe aan de lijst van mogelijke zetten.
                 _Piece ->
                     case piece_utils:is_enemy(Board, Index, Color) of
                         true  -> lists:reverse([Index | Acc]);
