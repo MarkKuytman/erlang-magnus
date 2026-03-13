@@ -1,5 +1,5 @@
 -module(board_utils).
--export([is_valid_index/1, is_in_bounds/3]).
+-export([is_valid_index/1, is_in_bounds/3, is_under_attack/3]).
 
 is_valid_index(Index) ->
     Index >= 1 andalso Index =< 64.
@@ -38,3 +38,8 @@ is_in_bounds(Dir, From, To) ->
         _ ->
             false
     end.
+
+is_under_attack(Board, Color, CheckIndex) ->
+    OpponentColor = piece_utils:opponent(Color),
+    AttackedSquares = attack_gen:generate_targeting(Board, CheckIndex, OpponentColor),
+    lists:member(CheckIndex, AttackedSquares).

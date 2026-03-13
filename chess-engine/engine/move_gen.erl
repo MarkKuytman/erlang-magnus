@@ -1,5 +1,5 @@
 -module(move_gen).
--export([generate/2]).
+-export([generate/2, rook_moves/3, bishop_moves/3, knight_moves/3, queen_moves/3]).
 
 generate(Board, FromIndex) ->
     case element(FromIndex, Board) of
@@ -10,18 +10,12 @@ generate(Board, FromIndex) ->
             generate_moves(Type, Board, Color, FromIndex)
     end.
 
-generate_moves(pawn, Board, Color, FromIndex) ->
-    pawn_moves(Board, Color, FromIndex);
-generate_moves(rook, Board, Color, FromIndex) ->
-    rook_moves(Board, Color, FromIndex);
-generate_moves(bishop, Board, Color, FromIndex) ->
-    bishop_moves(Board, Color, FromIndex);
-generate_moves(knight, Board, Color, FromIndex) ->
-    knight_moves(Board, Color, FromIndex);
-generate_moves(queen, Board, Color, FromIndex) ->
-    queen_moves(Board, Color, FromIndex);
-generate_moves(king, Board, Color, FromIndex) ->
-    king_moves(Board, Color, FromIndex).
+generate_moves(pawn, Board, Color, FromIndex)   -> pawn_moves(Board, Color, FromIndex);
+generate_moves(rook, Board, Color, FromIndex)   -> rook_moves(Board, Color, FromIndex);
+generate_moves(bishop, Board, Color, FromIndex) -> bishop_moves(Board, Color, FromIndex);
+generate_moves(knight, Board, Color, FromIndex) -> knight_moves(Board, Color, FromIndex);
+generate_moves(queen, Board, Color, FromIndex)  -> queen_moves(Board, Color, FromIndex);
+generate_moves(king, Board, Color, FromIndex)   -> king_moves(Board, Color, FromIndex).
 
 
 ray_moves(Board, Color, FromIndex, Dir, Range) ->
@@ -107,19 +101,20 @@ king_moves(Board, Color, FromIndex) ->
         fun(Dir) ->
             ToIndex = FromIndex + Dir,
             case board_utils:is_valid_index(ToIndex) 
-              andalso board_utils:is_in_bounds(Dir, FromIndex, ToIndex) of
-                false -> 
-                    [];
-                true -> 
-                  case element(ToIndex, Board) of
-                    e ->
-                        [ToIndex];
-                    _Piece ->
-                        case piece_utils:is_enemy(Board, ToIndex, Color) of
-                            true  -> [ToIndex];
-                            false -> []
-                        end
-                end
+              andalso board_utils:is_in_bounds(Dir, FromIndex, ToIndex)
+                andalso not board_utils:is_under_attack(Board, Color, ToIndex) of
+                    false -> 
+                        [];
+                    true -> 
+                    case element(ToIndex, Board) of
+                        e ->
+                            [ToIndex];
+                        _Piece ->
+                            case piece_utils:is_enemy(Board, ToIndex, Color) of
+                                true  -> [ToIndex];
+                                false -> []
+                            end
+                    end
             end
         end,
         Dirs

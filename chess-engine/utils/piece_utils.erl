@@ -1,5 +1,5 @@
 -module(piece_utils).
--export([is_enemy/3, get_piece_info/1]).
+-export([is_enemy/3, get_piece_info/1, opponent/1]).
 
 get_piece_info(Piece) ->
     Color =
@@ -27,3 +27,6 @@ is_enemy(Board, Index, Color) ->
             {_Type, PieceColor} = get_piece_info(PieceName),
             PieceColor =/= Color
     end.
+
+opponent(white) -> black;
+opponent(black) -> white.
