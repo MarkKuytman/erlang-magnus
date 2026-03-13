@@ -1,6 +1,8 @@
 -module(pieces).
 -export([pawn/1, rook/1, knight/1, bishop/1, king/1, queen/1]).
 
+% Deze module definieert de eigenschappen van elk schaakstuk, zoals hun naam, bewegingsrichtingen en bereik.
+% De functies nemen de kleur van het stuk als argument voor pattern matching en retourneren een map met de relevante informatie.
 pawn(white) ->
     #{ 
         name => wp,
