@@ -35,11 +35,11 @@ generate_targeting(Board, FromIndex, DefenderColor) ->
 % Hieronder worden specifieke functies gedefinieerd voor het genereren van aanvalzetten voor elk type stuk.
 % Deze functies maken gebruik van pattern matching om het type van het stuk te bepalen en roepen vervolgens de juiste vervolg-functies aan om de mogelijke zetten te berekenen.
 attack_squares(pawn, Board, Color, FromIndex)   -> pawn_attack_squares(Color, FromIndex);
-attack_squares(king, Board, Color, FromIndex)   -> king_attack_squares(Board, Color, FromIndex).
+attack_squares(king, Board, Color, FromIndex)   -> king_attack_squares(Board, Color, FromIndex);
 attack_squares(rook, Board, Color, FromIndex)   -> move_gen:rook_moves(Board, Color, FromIndex);
 attack_squares(bishop, Board, Color, FromIndex) -> move_gen:bishop_moves(Board, Color, FromIndex);
 attack_squares(knight, Board, Color, FromIndex) -> move_gen:knight_moves(Board, Color, FromIndex);
-attack_squares(queen, Board, Color, FromIndex)  -> move_gen:queen_moves(Board, Color, FromIndex);
+attack_squares(queen, Board, Color, FromIndex)  -> move_gen:queen_moves(Board, Color, FromIndex).
 
 pawn_attack_squares(Color, FromIndex) ->                                % De aanvalsmogelijkheden van een pion zijn beperkt tot de twee diagonaal vooruit liggende velden.
     #{dirs := Dir} = pieces:pawn(Color),
