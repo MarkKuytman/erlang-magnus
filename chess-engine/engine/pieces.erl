@@ -1,5 +1,5 @@
 -module(pieces).
--export([pawn/1, rook/1, knight/1, bishop/1, king/1, queen/1]).
+-export([pawn/1, rook/1, knight/1, bishop/1, king/1, queen/1, value/1]).
 
 % Deze module definieert de eigenschappen van elk schaakstuk, zoals hun naam, bewegingsrichtingen en bereik.
 % De functies nemen de kleur van het stuk als argument voor pattern matching en retourneren een map met de relevante informatie.
@@ -77,11 +77,19 @@ queen(white) ->
     };
 
 queen(black) ->
-    #{ 
+    #{
         name => bq,
-        dirs => [-9,-8,-7,-1,1,7,8,9], 
+        dirs => [-9,-8,-7,-1,1,7,8,9],
         range => 7
     }.
+
+% Retourneert de materiaalwaarde van een stuktype in centipunten.
+value(pawn)   -> 100;
+value(knight) -> 320;
+value(bishop) -> 330;
+value(rook)   -> 500;
+value(queen)  -> 900;
+value(king)   -> 20000.
 
 
 
